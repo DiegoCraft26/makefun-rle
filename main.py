@@ -11,7 +11,7 @@ def rle(text):
     table = _SMALL_COUNTS
     table_len = len(table)
     for char, group in groupby(text):
-        count = sum(1 for _ in group)
+        count = len(list(group))
         append(char)
         append(table[count - 1] if count <= table_len else str(count))
     return "".join(parts)
